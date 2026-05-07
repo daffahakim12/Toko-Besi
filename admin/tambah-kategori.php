@@ -1,0 +1,108 @@
+<?php
+session_start();
+$pageTitle = 'Tambah Kategori';
+include '../config/database.php';
+include '../functions/auth.php';
+
+// Require admin login
+requireAdminLogin();
+
+$errors = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama_kategori = sanitize(trim($_POST['nama_kategori'] ?? ''));
+    $deskripsi = sanitize(trim($_POST['deskripsi'] ?? ''));
+    $icon = sanitize(trim($_POST['icon'] ?? ''));
+    $status = in_array($_POST['status'] ?? 'aktif', ['aktif', 'nonaktif']) ? $_POST['status'] : 'aktif';
+
+    if ($nama_kategori === '') {
+        $errors[] = 'Nama kategori harus diisi.';
+    }
+
+    if (empty($errors)) {
+        // Cek duplikat nama kategori
+        $existing = fetchOne("SELECT id FROM kategoris WHERE nama_kategori = '$nama_kategori'");
+        if ($existing) {
+            $errors[] = 'Nama kategori sudah ada.';
+        } else {
+            $insertQuery = "INSERT INTO kategoris (nama_kategori, deskripsi, icon, status) VALUES ('$nama_kategori', '$deskripsi', '$icon', '$status')";
+            if (executeQuery($insertQuery)) {
+                $_SESSION['success'] = 'Kategori baru berhasil ditambahkan.';
+                header('Location: kategori.php');
+                exit;
+            } else {
+                $errors[] = 'Gagal menambahkan kategori: ' . $conn->error;
+            }
+        }
+    }
+}
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?php echo $pageTitle; ?> - IronCore Admin</title>
+    <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+    <?php include 'partials/sidebar.php'; ?>
+
+    <div class="admin-main">
+        <?php include 'partials/header.php'; ?>
+
+        <main class="admin-content">
+            <div class="content-card">
+                <div class="card-header">
+                    <h2 class="card-title">Tambah Kategori</h2>
+                </div>
+                <div class="card-content">
+                    <?php if (!empty($errors)): ?>
+                        <div class="alert alert-danger">
+                            <?php foreach ($errors as $error): ?>
+                                <p><?php echo htmlspecialchars($error); ?></p>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <form method="POST" action="">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nama_kategori" class="form-label">Nama Kategori *</label>
+                                <input type="text" id="nama_kategori" name="nama_kategori" class="form-input" required value="<?php echo htmlspecialchars($_POST['nama_kategori'] ?? ''); ?>">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status" class="form-label">Status</label>
+                                <select id="status" name="status" class="form-select">
+                                    <option value="aktif" <?php echo (($_POST['status'] ?? '') === 'aktif') ? 'selected' : ''; ?>>Aktif</option>
+                                    <option value="nonaktif" <?php echo (($_POST['status'] ?? '') === 'nonaktif') ? 'selected' : ''; ?>>Nonaktif</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="deskripsi" class="form-label">Deskripsi</label>
+                            <textarea id="deskripsi" name="deskripsi" class="form-textarea" rows="4"><?php echo htmlspecialchars($_POST['deskripsi'] ?? ''); ?></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="icon" class="form-label">Ikon (opsional)</label>
+                            <input type="text" id="icon" name="icon" class="form-input" value="<?php echo htmlspecialchars($_POST['icon'] ?? ''); ?>" placeholder="Contoh: fa-solid fa-hammer">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Simpan Kategori</button>
+                            <a href="kategori.php" class="btn btn-secondary">Batal</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div class="admin-overlay" id="adminOverlay"></div>
+</div>
+
+<?php include 'partials/footer.php'; ?>
+</body>
+</html>

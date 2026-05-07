@@ -1,0 +1,120 @@
+/* Wishlist Styles */
+.wishlist-shell {
+  padding-top: 28px;
+  padding-bottom: 48px;
+}
+
+.wishlist-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding: 26px;
+  border-radius: 20px;
+  color: #fff;
+  background: linear-gradient(135deg, #0f3b73, #2563eb);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.18);
+}
+
+.wishlist-chip {
+  display: inline-flex;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wishlist-hero h1 {
+  margin: 0 0 8px;
+  font-size: 2rem;
+}
+
+.wishlist-hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.wishlist-count-badge {
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+.wishlist-alert {
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.wishlist-alert-success {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.wishlist-alert-error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.wishlist-grid .product-actions {
+  flex-wrap: wrap;
+}
+
+.wishlist-empty {
+  text-align: center;
+  padding: 56px 20px;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px dashed #cbd5e1;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.wishlist-empty-icon {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  color: #e11d48;
+}
+
+.wishlist-empty h3 {
+  margin-bottom: 10px;
+  color: #0f172a;
+}
+
+.wishlist-empty p {
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.wishlist-meta {
+  margin-bottom: 16px;
+}
+
+.btn-remove-wishlist {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+
+.btn-remove-wishlist:hover {
+  background: #ffe4e6;
+}
+
+@media (max-width: 768px) {
+  .wishlist-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .wishlist-count-badge {
+    white-space: normal;
+  }
+}
